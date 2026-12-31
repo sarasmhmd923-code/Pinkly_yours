@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pinkly Yours | تقسيمات عطور أصلية وطلبات شي ان</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Tajawal & Playfair Display for English Brand Name -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,600&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        arabic: ['Tajawal', 'sans-serif'],
+                        brand: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        pinkly: {
+                            50: '#FFF5F7',
+                            100: '#FFE8EE',
+                            200: '#FAD1DC',
+                            300: '#F5B0C3',
+                            400: '#EC82A0',
+                            500: '#D95D82',
+                            600: '#BE3F66',
+                        },
+                        cream: '#FDFBF7',
+                        rosegold: '#B76E79',
+                        charcoal: '#2D2926',
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 30px -10px rgba(217, 93, 130, 0.12)',
+                        'card': '0 4px 20px rgba(45, 41, 38, 0.04)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #FDFBF7;
+            color: #2D2926;
+        }
+        .glass-nav {
+            background: rgba(253, 251, 247, 0.88);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .hero-gradient {
+            background: radial-gradient(circle at top right, #FFE8EE 0%, #FDFBF7 55%, #FFF5F7 100%);
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FDFBF7;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #F5B0C3;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #D95D82;
+        }
+        .drawer-open {
+            transform: translateX(0) !important;
+        }
+        .fade-in {
+            animation: fadeIn 0.35s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-pinkly-200 selection:text-charcoal overflow-x-hidden">
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-5 left-5 z-[100] flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Header / Navigation -->
+    <header class="sticky top-0 z-40 glass-nav border-b border-pinkly-100/80 transition-all">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- Brand Logo -->
+                <a href="#home" class="flex items-center gap-2.5 group">
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-br from-pinkly-200 to-pinkly-400 flex items-center justify-center text-white shadow-sm group-hover:scale-105 transition-transform">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 10.5c-1.1 0-2-.9-2-2 0-1.6 1.5-3.2 2-3.7.5.5 2 2.1 2 3.7 0 1.1-.9 2-2 2zm-3.5 1.5c-2.2 0-4.5-1.5-5.5-3 1.2-1.8 3.5-2.5 5.5-1.5 1.3.7 2.2 1.8 2.5 2.5-.5.8-1.5 2-2.5 2zm7 0c-1 0-2-1.2-2.5-2 .3-.7 1.2-1.8 2.5-2.5 2-1 4.3-.3 5.5 1.5-1 1.5-3.3 3-5.5 3zM12 12.5c1.1 0 2 .9 2 2l2.5 5.5-4.5-2-4.5 2 2.5-5.5c0-1.1.9-2 2-2z"/>
+                        </svg>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-brand text-2xl font-semibold tracking-wide text-charcoal leading-none">Pinkly <span class="text-pinkly-500 italic">Yours</span></span>
+                        <span class="text-[11px] text-rosegold font-medium mt-0.5 tracking-wider">عطور أصلية • شي ان</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center gap-8">
+                    <a href="#home" class="text-charcoal/80 hover:text-pinkly-500 font-medium transition-colors text-base">الرئيسية</a>
+                    <a href="#shein" class="text-charcoal/80 hover:text-pinkly-500 font-medium transition-colors text-base flex items-center gap-1.5">
+                        <i class="fa-solid fa-bag-shopping text-sm text-pinkly-400"></i>
+                        قسم شي ان
+                    </a>
+                    <a href="#perfumes" class="text-charcoal/80 hover:text-pinkly-500 font-medium transition-colors text-base flex items-center gap-1.5">
+                        <i class="fa-solid fa-spray-can-sparkles text-sm text-pinkly-400"></i>
+                        قسم البرفانات
+                    </a>
+                </nav>
+
+                <!-- Cart Button -->
+                <div class="flex items-center gap-3">
+                    <button onclick="toggleCart()" class="relative flex items-center gap-2 bg-white hover:bg-pinkly-50 border border-pinkly-200 px-4 py-2.5 rounded-full shadow-sm transition-all active:scale-95">
+                        <i class="fa-solid fa-basket-shopping text-pinkly-500 text-lg"></i>
+                        <span class="hidden sm:inline font-bold text-sm text-charcoal">السلة</span>
+                        <span id="cart-badge" class="w-6 h-6 rounded-full bg-pinkly-500 text-white text-xs font-bold flex items-center justify-center shadow-sm">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Sub-Nav -->
+        <div class="md:hidden border-t border-pinkly-100 bg-white/70 flex justify-around py-2.5 px-2 text-sm font-medium">
+            <a href="#home" class="text-charcoal hover:text-pinkly-500 px-3 py-1 rounded-full">الرئيسية</a>
+            <a href="#shein" class="text-charcoal hover:text-pinkly-500 px-3 py-1 rounded-full">حاسبة شي ان</a>
+            <a href="#perfumes" class="text-charcoal hover:text-pinkly-500 px-3 py-1 rounded-full">البرفانات</a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- 1. Hero Section -->
+        <section id="home" class="hero-gradient relative overflow-hidden pt-14 pb-20 lg:pt-24 lg:pb-28 border-b border-pinkly-100/60">
+            <div class="absolute top-10 left-10 w-64 h-64 bg-pinkly-200/30 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute bottom-10 right-10 w-80 h-80 bg-pinkly-100/60 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 text-center relative z-10">
+                <div class="inline-flex items-center gap-2 bg-white/90 border border-pinkly-200 px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium text-rosegold shadow-sm mb-6">
+                    <i class="fa-solid fa-sparkles text-pinkly-400"></i>
+                    <span>دلالك وأناقتك في مكان واحد</span>
+                </div>
+
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-charcoal leading-tight mb-6">
+                    أهلاً بكِ في <span class="font-brand text-pinkly-500 italic">Pinkly Yours</span>
+                </h1>
+
+                <p class="text-base sm:text-lg lg:text-xl text-charcoal/75 max-w-2xl mx-auto leading-relaxed mb-10">
+                    متجرك المفضل لـ <strong class="text-charcoal font-bold">تقسيمات العطور الأصلية 100%</strong> (لافيرن، عساف، إبراق) وتنفيذ <strong class="text-charcoal font-bold">طلبات شي ان (SHEIN)</strong> بسهولة وشفافية تامة مع حاسبة فورية للسعر بالمصري.
+                </p>
+
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <a href="#shein" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-pinkly-500 hover:bg-pinkly-600 text-white font-bold px-8 py-4 rounded-full shadow-soft transition-all hover:-translate-y-0.5 active:scale-95">
+                        <i class="fa-solid fa-calculator"></i>
+                        <span>احسبي سعر طلبك من شي ان</span>
+                    </a>
+                    <a href="#perfumes" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-white hover:bg-pinkly-50 text-charcoal border border-pinkly-200 font-bold px-8 py-4 rounded-full shadow-sm transition-all hover:-translate-y-0.5 active:scale-95">
+                        <i class="fa-solid fa-spray-can-sparkles text-pinkly-500"></i>
+                        <span>تصفحي البرفانات</span>
+                    </a>
+                </div>
+
+                <!-- Trust Badges -->
+                <div class="mt-14 pt-8 border-t border-pinkly-200/50 grid grid-cols-3 gap-4 max-w-xl mx-auto text-center">
+                    <div>
+                        <div class="text-pinkly-500 text-xl mb-1"><i class="fa-solid fa-certificate"></i></div>
+                        <p class="text-xs sm:text-sm font-bold text-charcoal">عطور أصلية</p>
+                        <p class="text-[11px] text-charcoal/60">تقسيم من الزجاجة الأصلية</p>
+                    </div>
+                    <div>
+                        <div class="text-pinkly-500 text-xl mb-1"><i class="fa-solid fa-bolt"></i></div>
+                        <p class="text-xs sm:text-sm font-bold text-charcoal">تسعير فوري</p>
+                        <p class="text-[11px] text-charcoal/60">حاسبة شي ان واضحة</p>
+                    </div>
+                    <div>
+                        <div class="text-pinkly-500 text-xl mb-1"><i class="fa-solid fa-truck-fast"></i></div>
+                        <p class="text-xs sm:text-sm font-bold text-charcoal">شحن سريع</p>
+                        <p class="text-[11px] text-charcoal/60">لكل محافظات مصر</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. SHEIN Calculator Section -->
+        <section id="shein" class="py-16 lg:py-24 px-4 sm:px-6 max-w-6xl mx-auto">
+            <div class="text-center mb-10">
+                <span class="text-pinkly-500 font-bold text-sm tracking-wider uppercase">SHEIN Saudi Calculator</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-charcoal mt-1 mb-3">حاسبة شي ان السعودي بالمصري</h2>
+                <p class="text-charcoal/70 max-w-xl mx-auto text-sm sm:text-base">
+                    الصقي رابط القطعة من تطبيق شي ان السعودي، وادخلي سعرها بالريال السعودي عشان يظهرلك السعر النهائي بالمصري فوراً.
+                </p>
+            </div>
+
+            <div class="bg-white rounded-3xl shadow-soft border border-pinkly-100 overflow-hidden">
+                <div class="bg-pinkly-50/90 border-b border-pinkly-100 px-5 sm:px-8 py-4 flex items-start gap-3">
+                    <i class="fa-solid fa-circle-info text-pinkly-500 mt-1 text-lg shrink-0"></i>
+                    <p class="text-xs sm:text-sm text-charcoal/80 leading-relaxed">
+                        <strong class="text-charcoal">ملاحظة بسيطة:</strong> لأن موقع شي ان بيحمي روابطه وبيمنع قراءة الأسعار تلقائياً من المتصفح، كل اللي عليكي هو <strong>لصق رابط القطعة</strong> لحفظه مع أوردرك، وكتابة <strong>السعر بالريال السعودي</strong> الظاهر قدامك في التطبيق، وهنحسبلك السعر بالمصري فوراً.
+                    </p>
+                </div>
+
+                <div class="p-6 sm:p-8 lg:p-10 grid lg:grid-cols-12 gap-8 lg:gap-10">
+                    <div class="lg:col-span-7 space-y-5">
+                        <div>
+                            <label for="shein-link" class="block text-sm font-bold text-charcoal mb-2">
+                                رابط القطعة من شي ان (URL) <span class="text-pinkly-500">*</span>
+                            </label>
+                            <div class="relative">
+                                <i class="fa-solid fa-link absolute right-4 top-1/2 -translate-y-1/2 text-pinkly-300"></i>
+                                <input type="url" id="shein-link" placeholder="https://api-shein.shein.com/..." 
+                                    class="w-full pr-11 pl-4 py-3.5 bg-cream border border-pinkly-200 rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-pinkly-300 focus:border-pinkly-400 transition-all text-left"
+                                    style="direction: ltr;">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="shein-note" class="block text-sm font-bold text-charcoal mb-2">
+                                المقاس / اللون / ملاحظة <span class="text-charcoal/40 font-normal">(اختياري)</span>
+                            </label>
+                            <input type="text" id="shein-note" placeholder="مثال: مقاس S - لون بينك فاتح" 
+                                class="w-full px-4 py-3.5 bg-cream border border-pinkly-200 rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-pinkly-300 focus:border-pinkly-400 transition-all">
+                        </div>
+
+                        <div>
+                            <label for="shein-price" class="block text-sm font-bold text-charcoal mb-2">سعر القطعة بالريال السعودي (SAR) <span class="text-pinkly-500">*</span></label>
+                            <div class="relative">
+                                <input type="number" id="shein-price" min="0" step="0.01" placeholder="مثال: 25" oninput="calculateShein()"
+                                    class="w-full px-4 py-3.5 bg-cream border border-pinkly-200 rounded-2xl text-lg font-bold focus:outline-none focus:ring-2 focus:ring-pinkly-300 focus:border-pinkly-400 transition-all">
+                                <span class="absolute left-4 top-1/2 -translate-y-1/2 text-xs font-bold text-rosegold bg-pinkly-50 px-2.5 py-1 rounded-lg border border-pinkly-200">ر.س / SAR</span>
+                            </div>
+                        </div>
+
+                        <label for="shein-coupon" class="flex items-start gap-3 p-4 bg-pinkly-50/70 hover:bg-pinkly-50 border border-pinkly-200 rounded-2xl cursor-pointer transition-colors select-none">
+                            <input type="checkbox" id="shein-coupon" onchange="calculateShein()" 
+                                class="mt-1 w-5 h-5 accent-pinkly-500 rounded cursor-pointer shrink-0">
+                            <div>
+                                <span class="block text-sm font-bold text-charcoal">القطعة مطبق عليها كوبون خصم في شي ان</span>
+                            </div>
+                        </label>
+
+                        <button type="button" onclick="calculateShein()" class="w-full flex items-center justify-center gap-2 bg-white hover:bg-pinkly-50 text-pinkly-600 border border-pinkly-200 font-bold py-3.5 rounded-2xl shadow-sm transition-all active:scale-95">
+                            <i class="fa-solid fa-calculator"></i>
+                            <span>احسبي السعر</span>
+                        </button>
+                    </div>
+
+                    <div class="lg:col-span-5 flex flex-col justify-between bg-gradient-to-br from-pinkly-50 via-white to-cream p-6 sm:p-8 rounded-2xl border border-pinkly-200/80 shadow-sm">
+                        <div class="flex-1 flex flex-col justify-center">
+                            <h3 class="text-lg font-extrabold text-charcoal mb-6 flex items-center justify-center gap-2">
+                                <span class="w-8 h-8 rounded-full bg-pinkly-100 text-pinkly-500 flex items-center justify-center text-sm">
+                                    <i class="fa-solid fa-tag"></i>
+                                </span>
+                                السعر النهائي بالمصري
+                            </h3>
+
+                            <div class="bg-white p-8 rounded-2xl border border-pinkly-200 text-center shadow-sm">
+                                <div id="out-total" class="text-4xl sm:text-5xl font-extrabold text-pinkly-500">0 <span class="text-xl font-bold text-charcoal">ج.م</span></div>
+                            </div>
+                        </div>
+
+                        <button type="button" onclick="addSheinToCart()" class="mt-8 w-full flex items-center justify-center gap-2.5 bg-pinkly-500 hover:bg-pinkly-600 text-white font-bold py-4 rounded-2xl shadow-soft transition-all active:scale-95">
+                            <i class="fa-solid fa-cart-plus text-lg"></i>
+                            <span>إضافة للسلة</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Perfumes Section (Coming Soon) -->
+        <section id="perfumes" class="py-16 lg:py-24 px-4 sm:px-6 max-w-6xl mx-auto border-t border-pinkly-100/70">
+            <div class="text-center mb-10">
+                <span class="text-pinkly-500 font-bold text-sm tracking-wider uppercase">Original Decants</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-charcoal mt-1 mb-3">قسم البرفانات - تقسيمات أصلية</h2>
+                <p class="text-charcoal/70 max-w-xl mx-auto text-sm sm:text-base">
+                    قريباً بإذن الله تشكيلة مختارة من أفخم العطور الأصلية (لافيرن، عساف، إبراق).
+                </p>
+            </div>
+
+            <div class="bg-gradient-to-br from-pinkly-50 via-white to-cream rounded-3xl border border-pinkly-200/80 shadow-soft p-8 sm:p-12 text-center max-w-3xl mx-auto relative overflow-hidden">
+                <div class="absolute -top-10 -left-10 w-40 h-40 bg-pinkly-200/25 rounded-full blur-2xl pointer-events-none"></div>
+                <div class="absolute -bottom-10 -right-10 w-40 h-40 bg-pinkly-100/60 rounded-full blur-2xl pointer-events-none"></div>
+
+                <div class="relative z-10">
+                    <span class="inline-flex items-center gap-2 bg-white border border-pinkly-200 text-pinkly-500 text-xs sm:text-sm font-extrabold px-4 py-1.5 rounded-full shadow-sm mb-6">
+                        <i class="fa-solid fa-sparkles"></i>
+                        <span>قريباً — Coming Soon</span>
+                    </span>
+
+                    <div class="flex justify-center mb-6">
+                        <svg class="w-24 h-24 text-pinkly-400 drop-shadow-sm" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <rect x="26" y="8" width="12" height="10" rx="2" fill="#FFE8EE"/>
+                            <rect x="28" y="18" width="8" height="5" fill="#FAD1DC"/>
+                            <rect x="16" y="23" width="32" height="33" rx="8" fill="#FFFFFF"/>
+                            <rect x="22" y="33" width="20" height="13" rx="2" stroke="#D95D82" fill="#FFF5F7"/>
+                            <circle cx="32" cy="39.5" r="2.2" fill="#D95D82" stroke="none"/>
+                        </svg>
+                    </div>
+
+                    <h3 class="text-2xl sm:text-3xl font-extrabold text-charcoal mb-3">التقسيمات مش متوفرة حالياً</h3>
+                    <p class="text-sm sm:text-base text-charcoal/75 max-w-lg mx-auto leading-relaxed mb-7">
+                        بنجهز لكم حالياً مجموعة فاخرة من تقسيمات العطور الأصلية 100% من أشهر البراندات مثل <strong class="text-charcoal">لافيرن، عساف، وإبراق</strong> بالأحجام التالية:
+                    </p>
+
+                    <div class="flex flex-wrap items-center justify-center gap-3 mb-8">
+                        <span class="bg-white border border-pinkly-200 text-charcoal font-extrabold text-sm px-5 py-2.5 rounded-2xl shadow-sm">3 مل</span>
+                        <span class="bg-white border border-pinkly-200 text-charcoal font-extrabold text-sm px-5 py-2.5 rounded-2xl shadow-sm">5 مل</span>
+                        <span class="bg-white border border-pinkly-200 text-charcoal font-extrabold text-sm px-5 py-2.5 rounded-2xl shadow-sm">10 مل</span>
+                        <span class="bg-white border border-pinkly-200 text-charcoal font-extrabold text-sm px-5 py-2.5 rounded-2xl shadow-sm">50 مل</span>
+                    </div>
+
+                    <button type="button" onclick="notifyPerfumeWhatsApp()" class="inline-flex items-center justify-center gap-2.5 bg-pinkly-500 hover:bg-pinkly-600 text-white font-bold px-8 py-4 rounded-full shadow-soft transition-all hover:-translate-y-0.5 active:scale-95">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        <span>سجلي اهتمامك / احجزي أول ما يتوفر</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-pinkly-100 py-10 px-4 text-center mt-10">
+        <div class="max-w-4xl mx-auto">
+            <span class="font-brand text-2xl font-semibold text-charcoal">Pinkly <span class="text-pinkly-500 italic">Yours</span></span>
+            <p class="text-xs sm:text-sm text-charcoal/70 mt-2 max-w-md mx-auto leading-relaxed">
+                جميع العطور المعروضة أصلية 100% ومقسمة بعناية، وطلبات شي ان تُنفذ بكل أمانة مع شحن لجميع محافظات مصر.
+            </p>
+            <div class="mt-6 pt-6 border-t border-pinkly-100 text-xs text-rosegold font-medium">
+                Pinkly Yours © 2026 — جميع الحقوق محفوظة
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Drawer Backdrop -->
+    <div id="cart-backdrop" onclick="toggleCart()" class="fixed inset-0 bg-charcoal/40 backdrop-blur-[2px] z-50 hidden transition-opacity"></div>
+
+    <!-- Cart Drawer -->
+    <aside id="cart-drawer" class="fixed top-0 left-0 h-full w-full max-w-md bg-white z-50 shadow-2xl transform -translate-x-full transition-transform duration-300 flex flex-col">
+        <div class="px-6 py-5 border-b border-pinkly-100 flex items-center justify-between bg-pinkly-50/50">
+            <div class="flex items-center gap-2.5">
+                <i class="fa-solid fa-basket-shopping text-pinkly-500 text-xl"></i>
+                <h3 class="text-lg font-extrabold text-charcoal">سلة الطلبات</h3>
+            </div>
+            <button onclick="toggleCart()" class="w-9 h-9 rounded-full bg-white hover:bg-pinkly-100 text-charcoal flex items-center justify-center border border-pinkly-200 transition-colors">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <div id="cart-items-container" class="flex-1 overflow-y-auto p-6 space-y-4"></div>
+
+        <div class="p-6 border-t border-pinkly-100 bg-cream space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <input type="text" id="cust-name" placeholder="الاسم (اختياري)" 
+                    class="w-full px-3.5 py-2.5 bg-white border border-pinkly-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-pinkly-300 transition-all">
+                <input type="tel" id="cust-phone" placeholder="رقم الموبايل (اختياري)" 
+                    class="w-full px-3.5 py-2.5 bg-white border border-pinkly-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-pinkly-300 transition-all text-right" dir="ltr">
+            </div>
+
+            <div class="bg-white rounded-2xl border border-pinkly-100 p-4 space-y-2.5 text-sm shadow-sm">
+                <div class="flex justify-between items-center text-charcoal/80">
+                    <span>الإجمالي</span>
+                    <span id="cart-total" class="font-extrabold text-base text-charcoal">0 ج.م</span>
+                </div>
+                <div class="flex justify-between items-center text-pinkly-600 font-bold border-t border-pinkly-50 pt-2">
+                    <span>الديبوزيت المطلوب لتأكيد الأوردر</span>
+                    <span id="cart-deposit" class="font-extrabold text-lg text-pinkly-600">0 ج.م</span>
+                </div>
+                <div class="flex justify-between items-center text-charcoal/70 text-xs pt-0.5">
+                    <span>المتبقي عند الاستلام</span>
+                    <span id="cart-remaining" class="font-bold text-charcoal">0 ج.م</span>
+                </div>
+            </div>
+
+            <button onclick="checkoutWhatsApp()" class="w-full flex items-center justify-center gap-2.5 bg-[#25D366] hover:bg-[#1ebe5a] text-white font-bold py-4 rounded-2xl shadow-md transition-all active:scale-95">
+                <i class="fa-brands fa-whatsapp text-xl"></i>
+                <span>تأكيد الطلب عبر واتساب</span>
+            </button>
+        </div>
+    </aside>
+
+    <script>
+        const WHATSAPP_NUMBER = "201016420766";
+        const DEPOSIT_RATE = 0.5;
+        let cart = [];
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadCart();
+            calculateShein();
+            updateCartUI();
+        });
+
+        function calculateShein() {
+            const sarPrice = parseFloat(document.getElementById('shein-price').value) || 0;
+            const hasCoupon = document.getElementById('shein-coupon').checked;
+            let totalEGP = 0;
+
+            if (sarPrice > 0) {
+                const baseEGP = sarPrice * 13.5;
+                let fee = 0;
+                if (sarPrice < 20) fee = 50;
+                else if (sarPrice < 30) fee = 75;
+                else if (sarPrice < 40) fee = 100;
+                else if (sarPrice < 70) fee = 120;
+                else fee = 180;
+
+                totalEGP = hasCoupon ? Math.round(baseEGP + fee) : Math.round(baseEGP * 1.25 + fee);
+            }
+
+            document.getElementById('out-total').innerHTML = `${totalEGP.toLocaleString('en-US')} <span class="text-xl font-bold text-charcoal">ج.م</span>`;
+            return { sarPrice, hasCoupon, totalEGP };
+        }
+
+        function addSheinToCart() {
+            const link = document.getElementById('shein-link').value.trim();
+            const note = document.getElementById('shein-note').value.trim();
+            const calc = calculateShein();
+
+            if (!link) {
+                showToast('من فضلك الصقي رابط القطعة من شي ان أولاً', 'warning');
+                document.getElementById('shein-link').focus();
+                return;
+            }
+            if (calc.sarPrice <= 0) {
+                showToast('من فضلك أدخلي السعر الظاهر بالريال السعودي', 'warning');
+                document.getElementById('shein-price').focus();
+                return;
+            }
+
+            cart.push({
+                id: 'shein_' + Date.now(),
+                type: 'shein',
+                title: 'طلب شي ان (SHEIN)',
+                link: link,
+                note: note || 'بدون ملاحظات',
+                hasCoupon: calc.hasCoupon,
+                price: calc.totalEGP,
+                qty: 1
+            });
+
+            saveCart();
+            updateCartUI();
+            showToast('تمت إضافة قطعة شي ان إلى السلة بنجاح ✨');
+
+            document.getElementById('shein-link').value = '';
+            document.getElementById('shein-price').value = '';
+            document.getElementById('shein-note').value = '';
+            document.getElementById('shein-coupon').checked = false;
+            calculateShein();
+        }
+
+        function notifyPerfumeWhatsApp() {
+            const message = `أهلاً Pinkly Yours 🌸
+حابة أسجل اهتمامي عشان تبلغوني أول ما تقسيمات البرفانات الأصلية (3 مل، 5 مل، 10 مل، 50 مل) تتوفر 💕`;
+            const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+            window.open(url, '_blank');
+        }
+
+        function toggleCart() {
+            const drawer = document.getElementById('cart-drawer');
+            const backdrop = document.getElementById('cart-backdrop');
+            const isOpen = drawer.classList.contains('drawer-open');
+
+            if (isOpen) {
+                drawer.classList.remove('drawer-open');
+                backdrop.classList.add('hidden');
+            } else {
+                drawer.classList.add('drawer-open');
+                backdrop.classList.remove('hidden');
+            }
+        }
+
+        function saveCart() {
+            localStorage.setItem('pinkly_cart', JSON.stringify(cart));
+        }
+
+        function loadCart() {
+            const saved = localStorage.getItem('pinkly_cart');
+            if (saved) {
+                try { cart = JSON.parse(saved); } catch (e) { cart = []; }
+            }
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            saveCart();
+            updateCartUI();
+        }
+
+        function updateQty(index, delta) {
+            if (!cart[index]) return;
+            cart[index].qty += delta;
+            if (cart[index].qty <= 0) cart.splice(index, 1);
+            saveCart();
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const badge = document.getElementById('cart-badge');
+            const container = document.getElementById('cart-items-container');
+            const totalEl = document.getElementById('cart-total');
+            const depositEl = document.getElementById('cart-deposit');
+            const remainingEl = document.getElementById('cart-remaining');
+
+            const totalCount = cart.reduce((sum, item) => sum + item.qty, 0);
+            badge.textContent = totalCount;
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-12 text-charcoal/50">
+                        <div class="w-16 h-16 rounded-full bg-pinkly-50 flex items-center justify-center text-pinkly-300 text-2xl mb-4">
+                            <i class="fa-solid fa-bag-shopping"></i>
+                        </div>
+                        <p class="font-bold text-charcoal/70 mb-1">السلة فارغة حالياً</p>
+                        <p class="text-xs">أضيفي قطع شي ان المفضلة لبدء الطلب</p>
+                    </div>
+                `;
+                totalEl.textContent = '0 ج.م';
+                if (depositEl) depositEl.textContent = '0 ج.م';
+                if (remainingEl) remainingEl.textContent = '0 ج.م';
+                return;
+            }
+
+            let grandTotal = 0;
+
+            container.innerHTML = cart.map((item, idx) => {
+                const itemTotal = item.price * item.qty;
+                grandTotal += itemTotal;
+
+                return `
+                    <div class="bg-cream border border-pinkly-100 rounded-2xl p-4 relative group">
+                        <button onclick="removeFromCart(${idx})" title="حذف" class="absolute top-3 left-3 text-charcoal/40 hover:text-pinkly-600 transition-colors">
+                            <i class="fa-solid fa-trash-can text-sm"></i>
+                        </button>
+
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 rounded-xl ${item.type === 'shein' ? 'bg-charcoal text-white' : 'bg-pinkly-100 text-pinkly-600'} flex items-center justify-center shrink-0 text-sm">
+                                <i class="fa-solid ${item.type === 'shein' ? 'fa-bag-shopping' : 'fa-spray-can-sparkles'}"></i>
+                            </div>
+                            <div class="flex-1 pl-6">
+                                <h4 class="font-bold text-sm text-charcoal">${item.title}</h4>
+                                <p class="text-xs text-rosegold mt-0.5">${item.note}</p>
+                                ${item.type === 'shein' ? `
+                                    <a href="${item.link}" target="_blank" class="inline-block text-[11px] text-pinkly-500 underline mt-1 truncate max-w-[180px]" dir="ltr">${item.link}</a>
+                                ` : ''}
+
+                                <div class="flex items-center justify-between mt-3">
+                                    <span class="font-extrabold text-pinkly-600 text-sm">${itemTotal.toLocaleString('en-US')} ج.م</span>
+                                    <div class="flex items-center gap-2 bg-white border border-pinkly-200 rounded-full px-2 py-0.5">
+                                        <button onclick="updateQty(${idx}, -1)" class="w-5 h-5 text-charcoal hover:text-pinkly-500 font-bold text-xs">-</button>
+                                        <span class="text-xs font-bold w-4 text-center">${item.qty}</span>
+                                        <button onclick="updateQty(${idx}, 1)" class="w-5 h-5 text-charcoal hover:text-pinkly-500 font-bold text-xs">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            const depositAmount = Math.round(grandTotal * DEPOSIT_RATE);
+            const remainingAmount = grandTotal - depositAmount;
+
+            totalEl.textContent = `${grandTotal.toLocaleString('en-US')} ج.م`;
+            if (depositEl) depositEl.textContent = `${depositAmount.toLocaleString('en-US')} ج.م`;
+            if (remainingEl) remainingEl.textContent = `${remainingAmount.toLocaleString('en-US')} ج.م`;
+        }
+
+        function checkoutWhatsApp() {
+            if (cart.length === 0) {
+                showToast('السلة فارغة! أضيفي منتجات أولاً', 'warning');
+                return;
+            }
+
+            const custName = (document.getElementById('cust-name')?.value || '').trim();
+            const custPhone = (document.getElementById('cust-phone')?.value || '').trim();
+
+            let message = `أهلاً Pinkly Yours 🌸
+أرغب في تأكيد الطلب التالي:
+
+`;
+            if (custName) message += `الاسم: ${custName}
+`;
+            if (custPhone) message += `رقم الموبايل: ${custPhone}
+`;
+            if (custName || custPhone) message += `
+`;
+
+            let total = 0;
+
+            cart.forEach((item, i) => {
+                const sub = item.price * item.qty;
+                total += sub;
+                message += `${i + 1}. *${item.title}*
+`;
+                if (item.type === 'shein') {
+                    message += `   - الملاحظة: ${item.note}
+`;
+                    message += `   - الرابط: ${item.link}
+`;
+                } else {
+                    message += `   - الحجم: ${item.note}
+`;
+                }
+                message += `   - الكمية: ${item.qty} | السعر: ${sub.toLocaleString('en-US')} ج.م
+
+`;
+            });
+
+            const deposit = Math.round(total * DEPOSIT_RATE);
+            const remaining = total - deposit;
+
+            message += `--------------------
+`;
+            message += `*الإجمالي:* ${total.toLocaleString('en-US')} ج.م
+`;
+            message += `*الديبوزيت المطلوب لتأكيد الأوردر:* ${deposit.toLocaleString('en-US')} ج.م
+`;
+            message += `*المتبقي عند الاستلام:* ${remaining.toLocaleString('en-US')} ج.م
+`;
+            message += `--------------------
+في انتظار تأكيد الأوردر وطريقة دفع الديبوزيت 💕`;
+
+            const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+            window.open(url, '_blank');
+        }
+
+        function showToast(text, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const bgColor = type === 'warning' ? 'bg-charcoal text-white' : 'bg-pinkly-500 text-white';
+
+            toast.className = `${bgColor} px-5 py-3 rounded-2xl shadow-lg text-xs sm:text-sm font-bold flex items-center gap-2 pointer-events-auto fade-in`;
+            toast.innerHTML = `<i class="fa-solid ${type === 'warning' ? 'fa-circle-exclamation' : 'fa-check-circle'}"></i><span>${text}</span>`;
+
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
